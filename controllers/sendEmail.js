@@ -26,10 +26,10 @@ const sendEmail = async (req, res) => {
       //console.log(transporter)
       const info = transporter.sendMail(mailOptions);
       console.log("Correo enviado:", info.messageId)
-      res.status(200).json({message: 'Correo enviado correctamente', messageId: info.messageId })
+      res.status(200).json({messageId: info.messageId })
     } catch (error) {
-      console.error("Error al enviar el correo:", error);
-      res.status(500).json({message: 'Email sent wrongly', error: error.message })
+      console.error(error);
+      res.status(500).json({error: error.message })
     }
 }
 
